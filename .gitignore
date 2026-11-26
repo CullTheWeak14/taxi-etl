@@ -1,0 +1,6 @@
+midz_data/
+lakehouse/
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+*.zip
