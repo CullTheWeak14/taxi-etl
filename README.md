@@ -15,6 +15,12 @@ python main.py
 ```
 У Google Colab відкрити `notebooks/taxi_etl.ipynb` і виконати комірки по черзі (архів з даними завантажується в першій комірці).
 
+## ML-підсистема (курсова робота)
+- `ml/ml_pipeline.py` (і ноутбук `notebooks/kursova_ml.ipynb`) - ознаки, модель прогнозу часу прибуття (ETA), модель прогнозу завантаження зон, виявлення аномалій за залишками прогнозу, порівняння детекторів на бенчмарку NAB, реєстрація моделей у MLflow.
+- `ml/dq_checks.py` - перевірки якості даних для шарів Bronze і Silver.
+- `pipeline/stages.py` - етапи пакетного конвеєра (`python -m pipeline.stages <етап>`).
+- `dags/taxi_pipeline.py` - DAG Apache Airflow: extract_bronze -> transform_silver -> data_quality -> build_features -> retrain_models (щопонеділка) -> inference -> publish_gold.
+
 ## Структура
 ```
 src/etl_io.py    SparkSession, читання CSV, запис шарів
@@ -25,4 +31,4 @@ main.py          консольний запуск усього конвеєра
 ```
 
 ## Гілки
-`main` ← `develop` ← `feature/extract-load`, `feature/transform-tasks`, `feature/colab-notebook`
+`main` ← `develop` ← `feature/extract-load`, `feature/transform-tasks`, `feature/colab-notebook`, `feature/ml-pipeline`
